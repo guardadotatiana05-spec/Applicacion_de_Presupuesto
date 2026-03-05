@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" 
+      content="width=device-width, initial-scale=1.0">
+<title>Aplicación de Presupuesto</title>
+<link rel="stylesheet" 
+      href="style.css">
+</head>
+
+<body>
+<header class="header">
+ <h2 id="titulo-fecha">Presupuesto de mes</h2>
+
+  <div class="presupuesto-total" 
+       id="presupuesto-valor">+ 0.00</div>
+  <div class="cuadro ingresos-box">
+   <span>INGRESOS:</span>
+   <span id="total-ingresos">+ 0.00</span>
+    </div>
+
+  <div class="cuadro egresos-box">
+  <span>EGRESOS:</span>
+  <span id="total-egresos">- 0.00</span>
+    </div>
+
+  <div class="porcentaje-main">Porcentaje de gastos: 
+  <span id="porcentaje-total">0%</span>
+   </div>
+  </header>
+
+  <main class="container">
+
+<section class="transaccion-section">
+ <h3>Transacción</h3>
+ 
+  <form id="form-transaccion"
+        class="form-card">
+
+   <div class="select-container">
+    <span class="placeholder-select">Ingreso | Egreso</span>
+
+   <select id="tipo" required>
+    <option value="" disabled hidden selected></option>
+    <option value="ingreso">Ingreso</option>
+     <option value="egreso">Egreso</option>
+     </select>
+     <span class="arrow"></span>
+
+     </div>
+<input type="text" 
+       id="descripcion"  
+       placeholder="Descripción"  
+       autocomplete="off" 
+       required>
+<input type="number" 
+       step="0.01"
+       id="monto" 
+       placeholder="Monto" 
+       required>
+<button type="submit" 
+        id="btn-agregar">Agregar</button>
+ </form>
+</section>
+
+<section class="detalle-section">
+   <div class="tabs">
+<button id="tab-ingresos"
+        class="tab-btn active" 
+        onclick="mostrarTab('ingresos')">Ingresos</button>
+<button  id="tab-egresos"
+         class="tab-btn" 
+         onclick="mostrarTab('egresos')">Egresos</button>
+   </div>
+
+   <div id="lista-ingresos" 
+     class="lista-container">
+   </div>
+   <div id="lista-egresos" 
+     class="lista-container"  
+     style="display: none;">
+   </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
